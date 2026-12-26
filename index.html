@@ -157,7 +157,7 @@ h1 .shine{background:var(--grad);background-size:220% 100%;-webkit-background-cl
   .card .body{flex:1 1 calc(100% - 48px)}
   .design{font-size:clamp(14px,4.3vw,17px)}
 }
-.copy-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:middle}.copy-badge.ok{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(74,222,128,.55)}.copy-badge.plain{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(251,191,36,.55)}
+.copy-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:900;vertical-align:middle}.copy-badge.ok{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:1px solid #4ade80;box-shadow:0 0 12px rgba(74,222,128,.65)}.copy-badge.plain{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(251,191,36,.55)}
 .meta{margin-top:5px;font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
 .meta .chars{color:var(--cyan)}
 .fav{flex:0 0 auto;width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#8f89b8;font-size:17px;transition:.2s}
@@ -444,6 +444,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700;padding:6px 2px;
     <p class="hint" id="hintLine"></p>
   </div>
 
+  <p class="copy-legend" style="text-align:center;margin:16px 8px 2px;font-weight:800"><span class="copy-badge ok">✅ سټایلش کاپي کېږي</span> <span lang="ps">یوازې دا نښه لرونکي کاپي کړه — په واټس‌اپ کې هم سټایلش ځي</span> &nbsp;·&nbsp; <span class="copy-badge plain">⚠️ ساده کاپي</span> <span lang="ps">دا په عکس کې سټایلش ځي</span></p>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
   <p class="result-line" id="resultLine"></p>
   <main class="grid" id="grid"></main>
@@ -747,7 +748,7 @@ var grid = document.getElementById("grid");
 var catsEl = document.getElementById("cats");
 var input = document.getElementById("nameInput");
 
-var catButtons = [{id:"all",label:"✨ All · ټول ("+EN_ALL.length+")"}]
+var catButtons = [{id:"all",label:"✨ All · ټول ("+EN_ALL.length+")"},{id:"stylishcopy",label:"✅ سټایلش کاپي کېږي ("+EN_ALL.length+")"}]
   .concat(CATEGORIES.map(function(c){return {id:c.id,label:c.label+" ("+c.designs.length+")"};}))
   .concat([{id:"chosen",label:CHOSEN_LABEL+" ("+EN_EXTRA_DEFS.length+")"},
            {id:"ref",label:REF_LABEL+" ("+REF_DESIGNS.length+")"},
@@ -758,6 +759,7 @@ function updateCatLabels(){
     if(b.dataset.cat==="all") b.textContent = "✨ All · ټول ("+(ps?PS_TOP_ALL.length:EN_ALL.length)+")";
     if(b.dataset.cat==="chosen") b.textContent = CHOSEN_LABEL+" ("+(ps?PS_EXTRA_DEFS.length:EN_EXTRA_DEFS.length)+")";
     if(b.dataset.cat==="ref") b.style.display = ps ? "none" : "";
+    if(b.dataset.cat==="stylishcopy"){ b.style.display = ps ? "none" : ""; b.textContent = "✅ سټایلش کاپي کېږي ("+EN_ALL.length+")"; }
   });
 }
 catButtons.forEach(function(c){
@@ -780,6 +782,7 @@ catButtons.forEach(function(c){
 function visibleDesigns(){
   return topOrder().filter(function(d){
     if(state.cat==="all") return true;
+    if(state.cat==="stylishcopy") return !topIsPashto(state.name.trim());
     if(state.cat==="favs") return !!state.favs[d.id];
     return d.cat===state.cat;
   });
