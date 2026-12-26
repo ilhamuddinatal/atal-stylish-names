@@ -469,12 +469,12 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700;padding:6px 2px;
       <div class="ps-hero-btns">
         <button class="share-btn" id="psHeroShare" title="Share the stylish design as an image · سټایلش ډیزاین د عکس په بڼه شریک کړه">📤 <span lang="ps">شریکول</span></button>
         <button class="dl-btn" id="psHeroDl" title="Download the stylish design as an image · سټایلش ډیزاین د عکس په بڼه ډاونلوډ کړه">⬇ <span lang="ps">عکس</span></button>
-        <button class="copy-btn" id="psHeroCopy" title="Copy plain text only · یوازې ساده متن کاپي کوي">⧉ <span lang="ps">کاپي</span></button>
+        <button class="copy-btn" id="psHeroCopy" title="Copy this design as text · د دې ډیزاین متن کاپي کړه">⧉ <span lang="ps">کاپي</span></button>
       </div>
     </div>
     <nav class="cats" id="psCats" aria-label="Pashto font categories"></nav>
     <div class="ps-grid" id="pashtoGrid"></div>
-    <p class="ps-note"><b>📤 <span lang="ps">شریکول</span></b> sends this exact stylish design as a picture — tap it and choose WhatsApp, and people see the same font, colours and frame you see here. <b>⬇ <span lang="ps">عکس</span></b> saves that picture to your phone. <b>⧉ <span lang="ps">کاپي</span></b> copies plain text only: a font cannot travel inside copied text, so in WhatsApp it looks simple. <span lang="ps">سټایلش نوم چا ته لېږل غواړې؟ «شریکول» ووهه او واټس‌اپ وټاکه — نوم به هماغسې ډیزایني ورسېږي لکه دلته چې ښکاري. «عکس» یې په موبایل کې ساتي. «کاپي» یوازې ساده متن دی، ځکه فونټ په کاپي متن کې نه ځي.</span></p>
+    <p class="ps-note"><b>📤 <span lang="ps">شریکول</span></b> sends this exact stylish design as a picture — choose WhatsApp and people see the same font, colours and frame you see here. <b>⬇ <span lang="ps">عکس</span></b> saves that picture to your phone. <b>⧉ <span lang="ps">کاپي</span></b> copies the text you see: English designs keep their stylish letters when copied, but a Pashto calligraphy font cannot travel inside copied text, so for that use the picture. <span lang="ps">سټایلش نوم چا ته لېږل غواړې؟ انګلیسي ډیزاین کاپي کړه، پښتو کلیګرافي لپاره «شریکول» ووهه او واټس‌اپ وټاکه — نوم به هماغسې ورسېږي لکه دلته چې ښکاري.</span></p>
   </section>
 
   <section class="section">
@@ -502,7 +502,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700;padding:6px 2px;
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Type your name</h3><p>Write any name — English or Pashto. Every design updates live as you type. <span lang="ps">هر نوم ولیکه، ټول ډیزاینونه سمدستي بدلېږي.</span></p></div>
       <div class="step"><div class="num">2</div><h3>Pick a style</h3><p>Browse Popular, Free Fire, PUBG, Instagram, Cute and Royal — or tap 🔢 to shuffle 🔀, tap again to return to the original order (English 1–120 · Pashto 1–136). Heart ❤ your favourites. <span lang="ps">پښتو نوم دې په نستعلیق او نورو فونټونو کې هم جوړ کړه.</span></p></div>
-      <div class="step"><div class="num">3</div><h3>Share the stylish picture</h3><p>Tap <b style="color:#fff">📤 <span lang="ps">شریکول</span></b> to send the design as a picture to WhatsApp — people see the exact stylish font. <b style="color:#fff">⧉ <span lang="ps">کاپي</span></b> is plain text for games and profiles. <span lang="ps">سټایلش نوم د عکس په بڼه شریک کړه؛ کاپي یوازې ساده متن دی.</span></p></div>
+      <div class="step"><div class="num">3</div><h3>Share the stylish picture</h3><p>Tap <b style="color:#fff">📤 <span lang="ps">شریکول</span></b> to send the design as a picture to WhatsApp — people see the exact stylish font. <b style="color:#fff">⧉ <span lang="ps">کاپي</span></b> copies the text you see, for games and profiles. <span lang="ps">سټایلش نوم د عکس په بڼه شریک کړه؛ کاپي هماغه متن دی چې ښکاري.</span></p></div>
     </div>
   </section>
 
@@ -679,6 +679,25 @@ var BARE_FRAMES = {
   m:"♪ {x} ♪", sq:"■ {x} ■", sc:"❁ {x} ❁", i:"☾ {x} ☽", w:"【✦ {x} ✦】",
   sp:"· {x} ·", p:"(✿ {x} ✿)", nc:"● {x} ●"
 };
+/* Font-only designs: a custom font cannot be copied as text (WhatsApp, games
+   and profiles only take plain characters), so the card shows — and Copy
+   copies — the Unicode-styled name closest to that font. The exact font stays
+   in the picture buttons (📤 / ⬇). Change a value here to restyle a font. */
+var FONT_UNI = {
+  "Airtravelers":"sb","Sectar":"sq","Al Fresco Bold":"s","Bridge Type":"m",
+  "Brightness":"i","Chopsic":"sb","Facon":"i","Crushed":"f","Luxury":"s",
+  "Realitas":"sc","Sage":"sc","Selfie Black":"nc","Selfie Flags":"sq",
+  "Selfie Printed":"d","SHUTTLE-X":"w","Slacksluger":"i","Spring in May":"s",
+  "Taiganja Type":"bi","Saucer BB":"c","Amuse Bouche":"f"
+};
+function fontUniText(tpl, name, fontName){
+  var style = T[FONT_UNI[fontName] || "b"];
+  return tpl.replace(/\{(\w+)\}/g, function(_, key){
+    if(key === "n") return style(name);
+    if(key === "u") return style(name.toUpperCase());
+    return T[key] ? T[key](name) : name;
+  });
+}
 function renderDesign(tpl, name){
   var bare = tpl.match(/^\{(\w+)\}$/);
   if(bare && BARE_FRAMES[bare[1]] && !/[A-Za-z]/.test(name)){
@@ -744,8 +763,8 @@ function render(){
   document.getElementById("charCount").textContent =
     Array.from(state.name).length + "/50";
   document.getElementById("hintLine").innerHTML = state.name.trim()
-    ? "Showing <b>"+list.length+" designs</b> for <b>"+escapeHtml(name)+"</b> — <b>📤 شریکول</b> sends the stylish design as a picture (WhatsApp), <b>⧉ کاپي</b> is plain text. " +
-      "<span lang='ps'>سټایلش نوم چا ته لېږې؟ «شریکول» ووهه؛ کاپي یوازې ساده متن دی.</span>"
+    ? "Showing <b>"+list.length+" designs</b> for <b>"+escapeHtml(name)+"</b> — <b>📤 شریکول</b> sends the stylish design as a picture (WhatsApp), <b>⧉ کاپي</b> copies the text you see. " +
+      "<span lang='ps'>سټایلش نوم چا ته لېږې؟ «شریکول» ووهه؛ کاپي هماغه متن دی چې ښکاري.</span>"
     : "Type your name above — showing the example <b>"+escapeHtml(name)+"</b> for now. " +
       "<span lang='ps'>پورته خپل نوم ولیکه.</span>";
   document.getElementById("resultLine").innerHTML =
@@ -787,17 +806,12 @@ function render(){
       design.dataset.fitBase = 19;
     } else if(d.enExtra && !isArabic){
       var evx = d.enExtra;
-      fontLabel = evx.en;
-      design.innerHTML = escapeHtml(d.tpl).replace(/\{n\}/g, function(){
-        return "<span class='en-inline " + evx.c + "' style=\"font-family:'" + evx.f +
-          "','Sora',sans-serif;font-weight:400" +
-          (evx.scale ? ";font-size:" + (1.16*evx.scale).toFixed(2) + "em" : "") + "\">" +
-          escapeHtml(name) + "</span>";
-      });
-      var evParts = d.tpl.split("{n}");
-      imgSpec = {disp:name, font:evx.f, weight:400, color:evx.c,
-        left:(evParts[0]||"").trim(), right:(evParts[1]||"").trim(),
-        rtl:false, scale:evx.scale||1, palIndex:d.num-1};
+      text = fontUniText(d.tpl, name, evx.f);
+      design.textContent = text;
+      design.classList.add(evx.c);
+      /* picture = card = copy: the same Unicode text, drawn in the card's colour */
+      imgSpec = {disp:text, font:"Sora", weight:700, color:evx.c,
+        left:"", right:"", rtl:false, scale:1, palIndex:d.num-1};
       design.style.fontSize = "19px";
       design.dataset.fitBase = 19;
     } else if(isArabic){
@@ -833,21 +847,15 @@ function render(){
          #127 Facon, #156 Crushed, #170 Luxury, #195 Realitas, #198 Sage,
          #199 Selfie Black, #200 Selfie Flags, #202 Selfie Printed,
          #208 SHUTTLE-X, #209 Slacksluger, #212 Spring in May, #215 Taiganja Type;
-         copy text stays as before */
+         the card and Copy show the Unicode-styled name (see FONT_UNI) */
       var ev = EN_VARIANTS[EN_FONT_SLOTS[d.num]];
       var ecol = PS_COLOR_LIST[(d.num-1) % PS_COLOR_LIST.length];
-      fontLabel = ev.en;
-      design.innerHTML = escapeHtml(d.tpl).replace(/\{(n|u)\}/g, function(_, key){
-        return "<span class='en-inline " + ecol + "' style=\"font-family:'" + ev.f +
-          "','Sora',sans-serif;font-weight:" + ev.w +
-          (ev.scale ? ";font-size:" + (1.16*ev.scale).toFixed(2) + "em" : "") + "\">" +
-          escapeHtml(key === "u" ? name.toUpperCase() : name) + "</span>";
-      });
-      var evMatch = d.tpl.match(/^(.*?)\{(n|u)\}(.*)$/);
-      imgSpec = {disp:(evMatch && evMatch[2]==="u") ? name.toUpperCase() : name,
-        font:ev.f, weight:ev.w, color:ecol,
-        left:evMatch ? evMatch[1].trim() : "", right:evMatch ? evMatch[3].trim() : "",
-        rtl:false, scale:ev.scale||1, palIndex:d.num-1};
+      text = fontUniText(d.tpl, name, ev.f);
+      design.textContent = text;
+      design.classList.add(ecol);
+      /* picture = card = copy: the same Unicode text, drawn in the card's colour */
+      imgSpec = {disp:text, font:"Sora", weight:700, color:ecol,
+        left:"", right:"", rtl:false, scale:1, palIndex:d.num-1};
       design.style.fontSize = "19px";
       design.dataset.fitBase = 19;
     } else {
@@ -893,8 +901,8 @@ function render(){
     })(imgSpec, d.num, dl);
     var copy = document.createElement("button");
     copy.className = "copy-btn"; copy.textContent = "⧉ کاپي";
-    copy.title = "Copy plain text only · یوازې ساده متن کاپي کوي";
-    copy.setAttribute("aria-label", "Copy design " + d.num + " as plain text · کاپي");
+    copy.title = "Copy this design as text · د دې ډیزاین متن کاپي کړه";
+    copy.setAttribute("aria-label", "Copy design " + d.num + " as text · کاپي");
     copy.addEventListener("click", function(){ copyText(text, copy); });
     actions.appendChild(share); actions.appendChild(dl); actions.appendChild(copy);
     card.appendChild(badge); card.appendChild(body); card.appendChild(fav); card.appendChild(actions);
@@ -917,7 +925,7 @@ function copyText(text, btn){
   function done(){
     if(btn){ var old = btn.textContent; btn.textContent = "✓ کاپي شو"; btn.classList.add("done");
       setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 1600); }
-    showToast("✓ ساده متن کاپي شو — سټایلش لپاره عکس شریک کړه");
+    showToast("✓ کاپي شو — په واټس‌اپ کې ځای کړه");
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
@@ -1275,7 +1283,7 @@ function renderPashto(){
   document.getElementById("psCharCount").textContent = Array.from(psState.name).length + "/40";
   document.getElementById("psHeroName").textContent = psDisplayName(PS_HERO, name);
   document.getElementById("psHintLine").innerHTML = psState.name.trim()
-    ? "<span lang='ps'>د <b>"+escapeHtml(name)+"</b> لپاره <b>"+list.length+" فونټ ډیزاینونه</b> چمتو دي — خوښ دې کړه! سټایلش نوم چا ته لېږې؟ <b>📤 شریکول</b> ووهه او واټس‌اپ وټاکه؛ <b>⧉ کاپي</b> یوازې ساده متن دی.</span>"
+    ? "<span lang='ps'>د <b>"+escapeHtml(name)+"</b> لپاره <b>"+list.length+" فونټ ډیزاینونه</b> چمتو دي — خوښ دې کړه! سټایلش نوم چا ته لېږې؟ <b>📤 شریکول</b> ووهه او واټس‌اپ وټاکه؛ <b>⧉ کاپي</b> هماغه متن دی چې ښکاري.</span>"
     : "<span lang='ps'>پورته خپل پښتو نوم ولیکه — اوس مثال <b>"+escapeHtml(name)+"</b> ښودل کېږي.</span>";
   psGrid.innerHTML = "";
   list.forEach(function(d, idx){
@@ -1330,9 +1338,9 @@ function renderPashto(){
     dl.addEventListener("click", function(){ downloadPashto(d, name, dl); });
     var copy = document.createElement("button");
     copy.className = "copy-btn"; copy.textContent = "⧉ کاپي";
-    copy.title = "Copy plain text only · یوازې ساده متن کاپي کوي";
-    copy.setAttribute("aria-label", "Copy Pashto design " + d.num + " as plain text · کاپي");
-    copy.addEventListener("click", function(){ copyText(d.l + " " + name + " " + d.r, copy); });
+    copy.title = "Copy this design as text · د دې ډیزاین متن کاپي کړه";
+    copy.setAttribute("aria-label", "Copy Pashto design " + d.num + " as text · کاپي");
+    copy.addEventListener("click", function(){ copyText(d.l + " " + psDisplayName(d, name) + " " + d.r, copy); });
     meta.appendChild(label); meta.appendChild(share); meta.appendChild(dl); meta.appendChild(copy);
     var foot = document.createElement("div");
     foot.className = "ps-cover-foot"; foot.textContent = "✦ ۞ ✦";
@@ -1514,7 +1522,7 @@ document.getElementById("psClearBtn").addEventListener("click", function(){
   psInput.value = ""; psState.name = ""; renderPashto(); psInput.focus();
 });
 document.getElementById("psHeroCopy").addEventListener("click", function(){
-  copyText(PS_HERO.l + " " + psName() + " " + PS_HERO.r, this);
+  copyText(PS_HERO.l + " " + psDisplayName(PS_HERO, psName()) + " " + PS_HERO.r, this);
 });
 document.getElementById("psHeroDl").addEventListener("click", function(){
   downloadPashto(PS_HERO, psName(), this);
