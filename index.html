@@ -157,6 +157,7 @@ h1 .shine{background:var(--grad);background-size:220% 100%;-webkit-background-cl
   .card .body{flex:1 1 calc(100% - 48px)}
   .design{font-size:clamp(14px,4.3vw,17px)}
 }
+.copy-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:middle}.copy-badge.ok{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(74,222,128,.55)}.copy-badge.plain{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(251,191,36,.55)}
 .meta{margin-top:5px;font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
 .meta .chars{color:var(--cyan)}
 .fav{flex:0 0 auto;width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#8f89b8;font-size:17px;transition:.2s}
@@ -900,7 +901,10 @@ function render(){
     }
     var meta = document.createElement("div"); meta.className = "meta";
     meta.innerHTML = d.catLabel + (fontLabel ? " &nbsp;·&nbsp; ✒️ " + fontLabel : "") +
-      " &nbsp;·&nbsp; <span class='chars'>" + Array.from(text).length + " chars</span>";
+      " &nbsp;·&nbsp; <span class='chars'>" + Array.from(text).length + " chars</span>" +
+      " &nbsp;·&nbsp; " + (topIsPashto(name)
+        ? "<span class='copy-badge plain' title='Copy is decorated plain text; the stylish font travels only in the picture'>⚠️ ساده کاپي · عکس کې سټایلش</span>"
+        : "<span class='copy-badge ok' title='Copy keeps the stylish look in WhatsApp'>✅ سټایلش کاپي کېږي</span>");
     body.appendChild(design); body.appendChild(meta);
     var fav = document.createElement("button");
     fav.className = "fav" + (state.favs[d.id] ? " on" : "");
@@ -1354,7 +1358,8 @@ function renderPashto(){
     label.innerHTML = "<span class='ps-label-ps' dir='rtl' lang='ps'>"+d.ps+" · "+pal.ps+" · "+d.framePs+
       (d.stretch ? " · کشیده" : "")+"</span>" +
       "<span class='ps-label-en'>" + d.en + " · " + pal.en + " · " + d.frameEn +
-      (d.stretch ? " · elongated" : "") + "</span>";
+      (d.stretch ? " · elongated" : "") + "</span>" +
+      "<span class='copy-badge plain' title='Copy is decorated plain text; the stylish font travels only in the picture'>⚠️ ساده کاپي · عکس کې سټایلش</span>";
     var share = document.createElement("button");
     share.className = "share-btn"; share.textContent = "📤 شریکول";
     share.title = "Share the stylish design as an image · سټایلش ډیزاین د عکس په بڼه شریک کړه";
